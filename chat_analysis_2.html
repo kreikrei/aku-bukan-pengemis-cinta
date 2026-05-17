@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sixty Days — Kreiton & Christine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EBDD; --paper-2:#EBE2CF; --ink:#2A2118; --ink-soft:#5C5142;
+    --terra:#C8553D; --rose:#A65A6E; --sage:#7E8A6A; --gold:#BE8A3D;
+    --line:#D8CDB6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Hanken Grotesk',sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+    background-image:radial-gradient(circle at 50% 0%, #F7F1E4 0%, var(--paper) 55%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px 90px}
+  .display{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+  .ital{font-style:italic}
+
+  /* hero */
+  header{padding:72px 0 40px;text-align:center;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--terra);font-weight:600}
+  header h1{font-size:clamp(48px,13vw,92px);margin:14px 0 6px}
+  header .sub{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink-soft)}
+  .names{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;font-size:15px;letter-spacing:.04em}
+  .names .dot{width:7px;height:7px;border-radius:50%}
+  .names b{font-weight:600}
+
+  section{padding:54px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:14px}
+  h2.display{font-size:clamp(26px,6vw,38px);margin-bottom:10px}
+  .lead{color:var(--ink-soft);font-size:15.5px;max-width:54ch}
+
+  /* big stat row */
+  .bigrow{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .bigstat{flex:1;min-width:150px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:14px;padding:22px 20px}
+  .bigstat .num{font-family:'Fraunces',serif;font-size:42px;font-weight:600;line-height:1}
+  .bigstat .lbl{font-size:12.5px;color:var(--ink-soft);margin-top:8px;letter-spacing:.02em}
+
+  /* versus card */
+  .vs{margin-top:26px;background:var(--paper-2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .vsrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    padding:15px 20px;border-bottom:1px solid var(--line);gap:10px}
+  .vsrow:last-child{border-bottom:none}
+  .vsrow .metric{grid-column:1/-1;text-align:center;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-soft);margin-bottom:-4px}
+  .vsval{font-family:'Fraunces',serif;font-size:24px;font-weight:600}
+  .vsval.k{color:var(--terra);text-align:right}
+  .vsval.c{color:var(--rose);text-align:left}
+  .vsbar{height:8px;border-radius:5px;background:#E0D6BE;position:relative;width:46px;overflow:hidden}
+  .vswin{font-size:10px}
+
+  /* charts */
+  .chartcard{margin-top:26px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:16px;padding:24px 20px 18px}
+  .chartcard h3{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin-bottom:3px}
+  .chartcard .cap{font-size:12.5px;color:var(--ink-soft);margin-bottom:18px}
+  svg{display:block;width:100%;overflow:visible}
+  .axislbl{font-size:9.5px;fill:var(--ink-soft);font-family:'Hanken Grotesk',sans-serif}
+
+  /* bars generic */
+  .bars{display:flex;align-items:stretch;gap:3px;height:150px}
+  .bcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+  .bseg{width:100%;border-radius:2px 2px 0 0;flex-shrink:0}
+  .barx{display:flex;gap:3px;margin-top:7px}
+  .barx span{flex:1;text-align:center;font-size:9px;color:var(--ink-soft)}
+
+  /* legend */
+  .legend{display:flex;gap:18px;margin-top:14px;font-size:12px;color:var(--ink-soft)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+  /* emoji */
+  .emojicols{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+  .emojicol{flex:1;min-width:220px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:16px;padding:20px}
+  .emojicol .who{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+  .erow{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+  .erow .em{font-size:24px;width:30px;text-align:center}
+  .erow .etrack{display:block;flex:1;height:9px;background:#E0D6BE;border-radius:5px;overflow:hidden}
+  .erow .efill{display:block;height:100%;border-radius:5px;min-width:6px}
+  .erow .ecount{font-size:12px;color:var(--ink-soft);width:42px;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* words affection */
+  .lovewrap{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+  .lovecard{flex:1;min-width:220px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:16px;padding:22px}
+  .lovecard .big{font-family:'Fraunces',serif;font-size:46px;font-weight:600;line-height:1}
+  .lovecard .word{font-style:italic;font-family:'Fraunces',serif}
+  .lovecard .who{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:10px}
+  .lovecard .note{font-size:12.5px;color:var(--ink-soft);margin-top:10px}
+
+  /* word cloud-ish */
+  .words{display:flex;flex-wrap:wrap;gap:14px 16px;margin-top:24px;align-items:baseline}
+  .words .wd{font-family:'Fraunces',serif;line-height:1;white-space:nowrap}
+  .words .wd b{color:var(--ink);font-weight:600}
+  .words .wd .ct{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;
+    color:var(--terra);vertical-align:super;margin-left:3px}
+
+  /* themes */
+  .themelist{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+  .theme .thead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+  .theme .tname{font-family:'Fraunces',serif;font-size:18px;font-weight:600}
+  .theme .tmeta{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .theme .tmeta b{color:var(--ink);font-weight:600}
+  .ttrack{height:14px;border-radius:7px;background:#E0D6BE;overflow:hidden}
+  .tbar{display:flex;height:100%;border-radius:7px;overflow:hidden;min-width:14%}
+  .tbar .seg{height:100%}
+  .tbar .seg.k{background:var(--terra)}
+  .tbar .seg.c{background:var(--rose)}
+  .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tchip{font-size:11.5px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:20px;padding:3px 11px;color:var(--ink-soft)}
+  .tchip b{color:var(--ink);font-weight:600}
+  .tchip .n{color:var(--terra);font-weight:600;margin-left:4px}
+
+  /* pull quote / note */
+  .note-block{margin-top:24px;padding-left:18px;border-left:3px solid var(--terra);
+    font-family:'Fraunces',serif;font-style:italic;font-size:17px;color:var(--ink-soft)}
+
+  footer{padding-top:46px;text-align:center;color:var(--ink-soft);font-size:12.5px}
+  footer .heart{color:var(--terra);font-style:normal}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:520px){
+    .vsrow{grid-template-columns:1fr auto 1fr}
+    .bigstat{min-width:calc(50% - 7px)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker rv">A chat, examined</div>
+    <h1 class="display rv">Sixty Days</h1>
+    <div class="sub rv">19 March — 17 May 2026</div>
+    <div class="names rv">
+      <span><i class="dot" style="background:var(--terra);display:inline-block;width:7px;height:7px;border-radius:50%"></i> <b>Kreiton</b></span>
+      <span style="color:var(--ink-soft)">&amp;</span>
+      <span><i class="dot" style="background:var(--rose);display:inline-block;width:7px;height:7px;border-radius:50%"></i> <b>Christine</b></span>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section>
+    <div class="eyebrow rv">The shape of it</div>
+    <h2 class="display rv">Two months, never a quiet day.</h2>
+    <p class="lead rv">From the day you re-introduced yourselves, the conversation didn't stop once — every single one of the 60 days has messages in it.</p>
+    <div class="bigrow">
+      <div class="bigstat rv"><div class="num" style="color:var(--terra)">28,134</div><div class="lbl">messages exchanged</div></div>
+      <div class="bigstat rv"><div class="num" style="color:var(--sage)">469</div><div class="lbl">messages a day, on average</div></div>
+      <div class="bigstat rv"><div class="num" style="color:var(--gold)">148,914</div><div class="lbl">words — longer than most novels</div></div>
+      <div class="bigstat rv"><div class="num" style="color:var(--rose)">60 / 60</div><div class="lbl">days with at least one message</div></div>
+    </div>
+  </section>
+
+  <!-- WHO TALKS MORE -->
+  <section>
+    <div class="eyebrow rv">Side by side</div>
+    <h2 class="display rv">He sends more. She <span class="ital">says</span> more.</h2>
+    <p class="lead rv">Kreiton fires off the most messages — but in shorter bursts. Christine's messages are longer, so she actually writes more words overall.</p>
+    <div class="vs rv">
+      <div class="vsrow"><div class="metric">Messages sent</div>
+        <div class="vsval k">15,544</div><div style="text-align:center;font-size:18px">🏆</div><div class="vsval c">12,590</div></div>
+      <div class="vsrow"><div class="metric">Total words written</div>
+        <div class="vsval k">70,733</div><div style="text-align:center;font-size:18px">🏆</div><div class="vsval c" style="color:var(--rose)">78,181</div>
+        <div class="vsval k" style="visibility:hidden">x</div></div>
+      <div class="vsrow"><div class="metric">Words per message</div>
+        <div class="vsval k">4.95</div><div style="text-align:center;font-size:18px">🏆</div><div class="vsval c">6.65</div></div>
+      <div class="vsrow"><div class="metric">Photos &amp; media shared</div>
+        <div class="vsval k">1,260</div><div style="text-align:center;font-size:18px">🏆</div><div class="vsval c">838</div></div>
+    </div>
+    <div class="legend rv"><span><i style="background:var(--terra)"></i>Kreiton</span><span><i style="background:var(--rose)"></i>Christine</span></div>
+    <div class="note-block rv">Christine starts the conversation 59 times to Kreiton's 28 — she's twice as likely to send the first message of the day.</div>
+  </section>
+
+  <!-- RHYTHM -->
+  <section>
+    <div class="eyebrow rv">The rhythm</div>
+    <h2 class="display rv">A loud beginning, settling into a steady hum.</h2>
+    <p class="lead rv">The first fortnight was electric — nearly 1,800 messages in a single day. Since then the pace has eased into something calmer and more sustainable.</p>
+    <div class="chartcard rv">
+      <h3>Messages per day</h3>
+      <div class="cap">Each bar is one day, 19 Mar → 17 May</div>
+      <svg id="dailyChart" viewBox="0 0 700 200" preserveAspectRatio="none" height="200"></svg>
+    </div>
+    <div class="chartcard rv">
+      <h3>Messages per week</h3>
+      <div class="cap">The honeymoon spike, then a gentle decline</div>
+      <div class="bars" id="weekBars"></div>
+      <div class="barx" id="weekX"></div>
+    </div>
+  </section>
+
+  <!-- WHEN -->
+  <section>
+    <div class="eyebrow rv">The clock</div>
+    <h2 class="display rv">Night owls, the pair of you.</h2>
+    <p class="lead rv">Conversation peaks just before midnight and spills past 1 a.m. — then a second, smaller wave through the late morning. The 3–6 a.m. stretch is the only real silence.</p>
+    <div class="chartcard rv">
+      <h3>By hour of day</h3>
+      <div class="cap">All 28,134 messages, stacked by sender</div>
+      <div class="bars" id="hourBars" style="height:160px"></div>
+      <div class="barx" id="hourX"></div>
+    </div>
+    <div class="chartcard rv">
+      <h3>By day of week</h3>
+      <div class="cap">Friday is your busiest day together</div>
+      <div class="bars" id="wdBars" style="height:130px;gap:8px"></div>
+      <div class="barx" id="wdX" style="gap:8px"></div>
+    </div>
+    <div class="legend rv"><span><i style="background:var(--terra)"></i>Kreiton</span><span><i style="background:var(--rose)"></i>Christine</span></div>
+  </section>
+
+  <!-- REPLY SPEED -->
+  <section>
+    <div class="eyebrow rv">Reply speed</div>
+    <h2 class="display rv">Neither of you likes to be kept waiting.</h2>
+    <p class="lead rv">When a reply comes, it comes <span class="ital">fast</span> — around six in ten land within the same minute, and roughly nine in ten within five minutes.</p>
+    <div class="bigrow">
+      <div class="bigstat rv"><div class="num" style="color:var(--terra)">60%</div><div class="lbl">of Kreiton's replies arrive in under a minute</div></div>
+      <div class="bigstat rv"><div class="num" style="color:var(--rose)">63%</div><div class="lbl">of Christine's replies arrive in under a minute</div></div>
+    </div>
+    <div class="chartcard rv">
+      <h3>How quickly replies arrive</h3>
+      <div class="cap">Share of replies by wait time</div>
+      <div id="respRows"></div>
+    </div>
+  </section>
+
+  <!-- EMOJI -->
+  <section>
+    <div class="eyebrow rv">In pictures</div>
+    <h2 class="display rv">You speak in emoji, fluently.</h2>
+    <p class="lead rv">Over 10,000 emoji between you. Kreiton lives inside the warm hug; Christine reaches first for the sob — usually the affectionate, overwhelmed kind.</p>
+    <div class="emojicols">
+      <div class="emojicol rv"><div class="who" style="color:var(--terra)">Kreiton · 5,832 emoji</div><div id="emK"></div></div>
+      <div class="emojicol rv"><div class="who" style="color:var(--rose)">Christine · 4,343 emoji</div><div id="emC"></div></div>
+    </div>
+  </section>
+
+  <!-- AFFECTION -->
+  <section>
+    <div class="eyebrow rv">Terms of endearment</div>
+    <h2 class="display rv">The word for it is <span class="ital">sayang</span>.</h2>
+    <p class="lead rv">Counting every <i>sayang</i>, <i>cinta</i>, <i>kangen</i>, <i>peluk</i>, <i>rindu</i> and <i>I love you</i> — affection is spoken often, and Christine says it most.</p>
+    <div class="lovewrap">
+      <div class="lovecard rv">
+        <div class="who" style="color:var(--rose)">Christine</div>
+        <div class="big" style="color:var(--rose)">222</div>
+        <div style="font-size:13px;color:var(--ink-soft);margin-top:4px">words of affection</div>
+        <div class="note">Her favourite by far: <span class="word">"sayang"</span>, said <b>131</b> times.</div>
+      </div>
+      <div class="lovecard rv">
+        <div class="who" style="color:var(--terra)">Kreiton</div>
+        <div class="big" style="color:var(--terra)">157</div>
+        <div style="font-size:13px;color:var(--ink-soft);margin-top:4px">words of affection</div>
+        <div class="note">He leans on <span class="word">"peluk"</span> — 35 hugs in words alone.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORDS -->
+  <section>
+    <div class="eyebrow rv">In your own words</div>
+    <h2 class="display rv">What you actually talk about.</h2>
+    <p class="lead rv">Strip away the small words and a portrait appears: faith, food, home, and a great deal of laughter. The single most-used word in two months is <span class="ital">Tuhan</span> — God.</p>
+    <div class="words rv" id="wordCloud"></div>
+    <div class="note-block rv">"Maaf" — sorry — shows up 288 times. For two people who talk this much, that's the sound of a couple who keep things repaired.</div>
+  </section>
+
+  <!-- THEMES -->
+  <section style="border-bottom:none">
+    <div class="eyebrow rv">Inductive thematic analysis</div>
+    <h2 class="display rv">The threads running through it all.</h2>
+    <p class="lead rv">Reading the messages from the bottom up — letting topics surface on their own rather than deciding them in advance — eleven recurring threads emerge. Each bar shows how many messages touch that theme; the colour split shows who carries it.</p>
+    <div class="themelist rv" id="themeList"></div>
+    <div class="legend rv"><span><i style="background:var(--terra)"></i>Kreiton</span><span><i style="background:var(--rose)"></i>Christine</span></div>
+    <div class="note-block rv">Some threads lean. Laughter is mostly Kreiton; encouragement, apology and work-talk lean Christine. But faith and gratitude land almost exactly down the middle — the things you carry together, you carry equally.</div>
+  </section>
+
+  <footer class="rv">
+    <p>An exploratory analysis of 28,134 messages.</p>
+    <p style="margin-top:6px">Made with <span class="heart">&#10084;</span> &nbsp;·&nbsp; numbers can't measure the half of it.</p>
+  </footer>
+
+</div>
+
+<script>
+const K="#C8553D", C="#A65A6E";
+
+/* ---- daily area chart ---- */
+const daily=[["3/19",653],["3/20",1744],["3/21",1181],["3/22",1399],["3/23",1462],["3/24",1535],["3/25",699],["3/26",699],["3/27",727],["3/28",420],["3/29",347],["3/30",563],["3/31",759],["4/1",421],["4/2",386],["4/3",162],["4/4",628],["4/5",263],["4/6",339],["4/7",244],["4/8",327],["4/9",453],["4/10",264],["4/11",360],["4/12",404],["4/13",457],["4/14",412],["4/15",496],["4/16",479],["4/17",624],["4/18",305],["4/19",406],["4/20",447],["4/21",320],["4/22",519],["4/23",338],["4/24",305],["4/25",247],["4/26",237],["4/27",198],["4/28",227],["4/29",275],["4/30",414],["5/1",256],["5/2",155],["5/3",156],["5/4",519],["5/5",305],["5/6",379],["5/7",399],["5/8",396],["5/9",367],["5/10",210],["5/11",362],["5/12",420],["5/13",412],["5/14",137],["5/15",333],["5/16",145],["5/17",38]];
+(function(){
+  const W=700,H=200,pad=8,maxV=1800,n=daily.length;
+  const x=i=>pad+i*(W-2*pad)/(n-1);
+  const y=v=>H-14-(v/maxV)*(H-26);
+  let line="",area=`M${x(0)},${H-14}`;
+  daily.forEach((d,i)=>{line+=(i?"L":"M")+x(i)+","+y(d[1])+" ";area+=" L"+x(i)+","+y(d[1]);});
+  area+=` L${x(n-1)},${H-14} Z`;
+  const svg=document.getElementById('dailyChart');
+  svg.innerHTML=`
+    <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${K}" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="${K}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${pad}" x2="${W-pad}" y1="${y(1800)}" y2="${y(1800)}" stroke="#D8CDB6" stroke-dasharray="3 4"/>
+    <text class="axislbl" x="${pad}" y="${y(1800)-5}">1,800</text>
+    <path d="${area}" fill="url(#ag)"/>
+    <path d="${line}" fill="none" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${x(1)}" cy="${y(1744)}" r="4" fill="${K}"/>
+    <text class="axislbl" x="${x(1)+8}" y="${y(1744)+4}" style="font-weight:600;fill:${K}">Mar 20 — busiest day</text>
+    <text class="axislbl" x="${pad}" y="${H-2}">Mar 19</text>
+    <text class="axislbl" x="${W-pad}" y="${H-2}" text-anchor="end">May 17</text>`;
+})();
+
+/* ---- weekly bars ---- */
+const weeks=[["W1",4977],["W2",5889],["W3",3182],["W4",2391],["W5",3179],["W6",2413],["W7",1681],["W8",2575],["W9",1847]];
+(function(){
+  const max=6000,wb=document.getElementById('weekBars'),wx=document.getElementById('weekX');
+  weeks.forEach(w=>{
+    const col=document.createElement('div');col.className='bcol';
+    const seg=document.createElement('div');seg.className='bseg';
+    seg.style.background=K;seg.style.height=(w[1]/max*100)+'%';
+    seg.style.minHeight='4px';
+    col.appendChild(seg);wb.appendChild(col);
+    const lx=document.createElement('span');lx.textContent=w[0];wx.appendChild(lx);
+  });
+})();
+
+/* ---- hour stacked bars ---- */
+const hourK=[1210,1353,569,326,36,25,52,190,470,604,560,672,678,769,775,611,755,648,714,820,760,695,926,1326];
+const hourC=[1016,945,465,260,18,25,57,138,304,514,443,594,590,666,623,472,612,632,599,719,613,594,689,1002];
+(function(){
+  const hb=document.getElementById('hourBars'),hx=document.getElementById('hourX');
+  let max=0;for(let i=0;i<24;i++)max=Math.max(max,hourK[i]+hourC[i]);
+  for(let i=0;i<24;i++){
+    const col=document.createElement('div');col.className='bcol';
+    const c=document.createElement('div');c.className='bseg';
+    c.style.background=C;c.style.height=(hourC[i]/max*100)+'%';
+    const k=document.createElement('div');k.className='bseg';
+    k.style.background=K;k.style.height=(hourK[i]/max*100)+'%';
+    col.appendChild(k);col.appendChild(c);hb.appendChild(col);
+    const lx=document.createElement('span');
+    lx.textContent=(i%6===0)?(i===0?'12a':i+''):'';hx.appendChild(lx);
+  }
+})();
+
+/* ---- weekday grouped ---- */
+const wdK=[2435,2361,1900,2195,2698,2133,1822], wdC=[1912,1861,1628,1763,2113,1675,1638];
+const wdLbl=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+(function(){
+  const wb=document.getElementById('wdBars'),wx=document.getElementById('wdX');
+  let max=0;for(let i=0;i<7;i++)max=Math.max(max,wdK[i]+wdC[i]);
+  for(let i=0;i<7;i++){
+    const col=document.createElement('div');col.className='bcol';
+    const c=document.createElement('div');c.className='bseg';
+    c.style.background=C;c.style.height=(wdC[i]/max*100)+'%';
+    const k=document.createElement('div');k.className='bseg';
+    k.style.background=K;k.style.height=(wdK[i]/max*100)+'%';
+    col.appendChild(k);col.appendChild(c);wb.appendChild(col);
+    const lx=document.createElement('span');lx.textContent=wdLbl[i];wx.appendChild(lx);
+  }
+})();
+
+/* ---- reply speed rows ---- */
+const respB=['Under 1 min','1–5 min','5–30 min','30 min–2 h','Over 2 h'];
+const respK=[3175,1476,519,136,13], respC=[3307,1275,599,98,10];
+(function(){
+  const tot=v=>v.reduce((a,b)=>a+b,0);
+  const tk=tot(respK),tc=tot(respC),box=document.getElementById('respRows');
+  respB.forEach((b,i)=>{
+    const pk=Math.round(respK[i]/tk*100),pc=Math.round(respC[i]/tc*100);
+    const row=document.createElement('div');
+    row.style.marginBottom='14px';
+    row.innerHTML=`<div style="font-size:12px;color:var(--ink-soft);margin-bottom:5px">${b}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+        <div style="flex:1;height:11px;background:#E0D6BE;border-radius:6px;overflow:hidden">
+          <div style="height:100%;width:${pk}%;background:${K};border-radius:6px"></div></div>
+        <span style="font-size:11px;width:34px;color:var(--terra);font-weight:600">${pk}%</span></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="flex:1;height:11px;background:#E0D6BE;border-radius:6px;overflow:hidden">
+          <div style="height:100%;width:${pc}%;background:${C};border-radius:6px"></div></div>
+        <span style="font-size:11px;width:34px;color:var(--rose);font-weight:600">${pc}%</span></div>`;
+    box.appendChild(row);
+  });
+})();
+
+/* ---- emoji bars ---- */
+const emK=[['🤗',1728],['😭',522],['🤏',378],['🫠',356],['🤣',333],['🥲',173],['❤️',161],['🔥',117]];
+const emC=[['😭',779],['🙏',532],['❤️',363],['🤗',344],['🤍',278],['🙂',259],['🥹',193],['☺️',154]];
+function emoji(box,data,color){
+  const max=data[0][1];
+  data.forEach(d=>{
+    const r=document.createElement('div');r.className='erow';
+    r.innerHTML=`<span class="em">${d[0]}</span>
+      <span class="etrack"><span class="efill" style="width:${d[1]/max*100}%;background:${color}"></span></span>
+      <span class="ecount">${d[1].toLocaleString()}</span>`;
+    box.appendChild(r);
+  });
+}
+emoji(document.getElementById('emK'),emK,K);
+emoji(document.getElementById('emC'),emC,C);
+
+/* ---- word cloud ---- */
+const words=[['Tuhan',465],['baru',464],['you',393],['hati',367],['makan',342],['tau',339],['selamat',336],['hari',294],['maaf',288],['kenapa',280],['rumah',280],['sampai',276],['jalan',265],['jam',263],['kasih',248],['mana',241]];
+(function(){
+  const box=document.getElementById('wordCloud');
+  const max=465,min=240;
+  words.sort((a,b)=>b[1]-a[1]).forEach(w=>{
+    const sz=16+(w[1]-min)/(max-min)*24;
+    const s=document.createElement('span');
+    s.className='wd';
+    s.style.fontSize=sz+'px';
+    s.innerHTML=`<b>${w[0]}</b><span class="ct">${w[1]}</span>`;
+    box.appendChild(s);
+  });
+})();
+
+/* ---- inductive themes ---- */
+const THEMES=[
+ {name:'Laughter',msgs:2661,pct:10.2,k:1907,c:754,subs:[['wkwk',3667],['haha',1069],['lucu / ngakak',141]]},
+ {name:'Faith & blessing',msgs:1378,pct:5.3,k:680,c:698,subs:[['tuhan',507],['firman / amin',313],['iman',211],['semoga',208],['doa',187],['puji tuhan',171]]},
+ {name:'Food & meals',msgs:854,pct:3.3,k:370,c:484,subs:[['makan',491],['minum / kopi',193],['nasi / makanan',156],['enak',107]]},
+ {name:'Status & whereabouts',msgs:812,pct:3.1,k:372,c:440,subs:[['lagi (doing)',280],['sampai / selesai',236],['di kantor / rumah',203],['live location',51]]},
+ {name:'Work & busyness',msgs:799,pct:3.1,k:331,c:468,subs:[['kantor / kerja',443],['capek / lelah',282],['meeting',212],['deadline / tugas',59]]},
+ {name:'Apology & making up',msgs:591,pct:2.3,k:222,c:369,subs:[['maaf / maafin',425],['salah',168],['sorry',56]]},
+ {name:'Get home safe',msgs:531,pct:2.0,k:253,c:278,subs:[['otw',194],['sampai rumah',163],['di jalan',114],['hati-hati',109]]},
+ {name:'Gratitude',msgs:505,pct:1.9,k:255,c:250,subs:[['makasih',283],['thank you',217],['terima kasih',162]]},
+ {name:'Catching up & stories',msgs:446,pct:1.7,k:237,c:209,subs:[['cerita',298],['sharing / update',131],['kabar',66]]},
+ {name:'Affection & longing',msgs:356,pct:1.4,k:147,c:209,subs:[['sayang',180],['cinta / love',56],['peluk / cium',55],['kangen / rindu',46]]},
+ {name:'Encouragement & support',msgs:301,pct:1.2,k:99,c:202,subs:[['semangat',197],['kuat / dikuatkan',70],['proud / bangga',25]]},
+];
+(function(){
+  const box=document.getElementById('themeList');
+  const max=THEMES[0].msgs;
+  THEMES.forEach(t=>{
+    const w=Math.max(t.msgs/max*100,14);
+    const kw=t.k/t.msgs*100, cw=t.c/t.msgs*100;
+    const chips=t.subs.map(s=>`<span class="tchip"><b>${s[0]}</b><span class="n">${s[1].toLocaleString()}</span></span>`).join('');
+    const el=document.createElement('div');
+    el.className='theme';
+    el.innerHTML=`
+      <div class="thead">
+        <span class="tname">${t.name}</span>
+        <span class="tmeta"><b>${t.msgs.toLocaleString()}</b> messages · ${t.pct}%</span>
+      </div>
+      <div class="ttrack">
+        <div class="tbar" style="width:${w}%">
+          <div class="seg k" style="width:${kw}%"></div>
+          <div class="seg c" style="width:${cw}%"></div>
+        </div>
+      </div>
+      <div class="tchips">${chips}</div>`;
+    box.appendChild(el);
+  });
+})();
+
+/* ---- reveal on scroll ---- */
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{
+  el.style.transitionDelay=(Math.min(i,6)*0.06)+'s';
+  io.observe(el);
+});
+window.addEventListener('load',()=>{
+  document.querySelectorAll('header .rv').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('in'),120+i*130);
+  });
+});
+</script>
+</body>
+</html>
